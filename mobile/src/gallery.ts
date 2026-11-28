@@ -15,10 +15,11 @@ export function clampZoom(z: Zoom, width: number, height: number): Zoom {
   const scale = Math.min(MAX_SCALE, Math.max(1, z.scale));
   const maxX = ((scale - 1) * width) / 2;
   const maxY = ((scale - 1) * height) / 2;
+  // `|| 0` turns -0 (from clamping to -0 when unzoomed) into 0
   return {
     scale,
-    x: Math.min(maxX, Math.max(-maxX, z.x)),
-    y: Math.min(maxY, Math.max(-maxY, z.y)),
+    x: Math.min(maxX, Math.max(-maxX, z.x)) || 0,
+    y: Math.min(maxY, Math.max(-maxY, z.y)) || 0,
   };
 }
 
